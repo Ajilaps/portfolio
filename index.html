@@ -28,7 +28,50 @@
   <!-- Custom Stylesheet (Relative path for GitHub Pages) -->
   <link rel="stylesheet" href="./css/style.css" />
 </head>
-<body>
+<body class="is-loading">
+  <!-- ==================== DIGITAL MARKETING TOOL PRELOADER ==================== -->
+  <div class="page-loader" id="pageLoader" role="status" aria-live="polite" aria-label="Loading Ajila P.S. Portfolio">
+    <div class="loader-stage">
+      <div class="loader-orbit-ring" aria-hidden="true">
+        <span class="loader-tool-node tool-node-1" title="Social Media &amp; Campaigns">
+          <i class="fa-solid fa-bullhorn"></i>
+        </span>
+        <span class="loader-tool-node tool-node-2" title="Meta Ads">
+          <i class="fa-brands fa-meta"></i>
+        </span>
+        <span class="loader-tool-node tool-node-3" title="Google Ads">
+          <i class="fa-brands fa-google"></i>
+        </span>
+        <span class="loader-tool-node tool-node-4" title="GA4 &amp; Analytics">
+          <i class="fa-solid fa-chart-line"></i>
+        </span>
+        <span class="loader-tool-node tool-node-5" title="SEO &amp; Search">
+          <i class="fa-solid fa-magnifying-glass"></i>
+        </span>
+        <span class="loader-tool-node tool-node-6" title="WordPress &amp; Creative">
+          <i class="fa-brands fa-wordpress"></i>
+        </span>
+      </div>
+
+      <div class="loader-core">
+        <div class="loader-bars" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+        <span class="loader-logo-text">Ajila P.S.</span>
+      </div>
+    </div>
+
+    <div class="loader-meta">
+      <p class="loader-status-text" id="loaderStatusText">Launching Digital Campaigns...</p>
+      <div class="loader-progress-track" aria-hidden="true">
+        <div class="loader-progress-bar" id="loaderProgressBar"></div>
+      </div>
+    </div>
+  </div>
+
   <!-- ==================== STICKY NAVBAR ==================== -->
   <header class="site-header" id="siteHeader">
     <nav class="navbar container" aria-label="Primary Navigation">
@@ -138,7 +181,7 @@
                 <i class="fa-solid fa-briefcase"></i>
               </div>
               <div class="stat-text">
-                <strong>2+</strong>
+                <strong class="stat-number" data-count="2" data-suffix="+">2+</strong>
                 <span>Years Experience</span>
               </div>
             </div>
@@ -148,7 +191,7 @@
                 <i class="fa-solid fa-layer-group"></i>
               </div>
               <div class="stat-text">
-                <strong>6+</strong>
+                <strong class="stat-number" data-count="6" data-suffix="+">6+</strong>
                 <span>Client Projects</span>
               </div>
             </div>
@@ -158,7 +201,7 @@
                 <i class="fa-regular fa-face-smile"></i>
               </div>
               <div class="stat-text">
-                <strong>100%</strong>
+                <strong class="stat-number" data-count="100" data-suffix="%">100%</strong>
                 <span>Client Satisfaction</span>
               </div>
             </div>
