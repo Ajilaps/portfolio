@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" width="800" height="520">
+  <defs>
+    <linearGradient id="skBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="55%" stop-color="#1E3A8A"/>
+      <stop offset="100%" stop-color="#2563EB"/>
+    </linearGradient>
+    <linearGradient id="cardGlow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#F1F5F9"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="520" fill="url(#skBg)"/>
+  <circle cx="670" cy="110" r="140" fill="#60A5FA" opacity="0.16"/>
+  <circle cx="140" cy="400" r="130" fill="#3B82F6" opacity="0.18"/>
+
+  <!-- Ad Analytics Dashboard Card -->
+  <rect x="95" y="75" width="420" height="330" rx="18" fill="url(#cardGlow)"/>
+  <text x="128" y="118" font-family="sans-serif" font-size="13" font-weight="700" fill="#2563EB">CAMPAIGN PERFORMANCE</text>
+  <text x="128" y="148" font-family="sans-serif" font-size="24" font-weight="800" fill="#0A2658">SK Advertising</text>
+
+  <!-- KPI Pills -->
+  <rect x="128" y="170" width="110" height="54" rx="10" fill="#EFF6FF"/>
+  <text x="142" y="192" font-family="sans-serif" font-size="10" fill="#64748B">REACH</text>
+  <text x="142" y="213" font-family="sans-serif" font-size="17" font-weight="800" fill="#0A2658">+185%</text>
+
+  <rect x="250" y="170" width="110" height="54" rx="10" fill="#EFF6FF"/>
+  <text x="264" y="192" font-family="sans-serif" font-size="10" fill="#64748B">CTR</text>
+  <text x="264" y="213" font-family="sans-serif" font-size="17" font-weight="800" fill="#1D4ED8">4.8%</text>
+
+  <rect x="372" y="170" width="110" height="54" rx="10" fill="#EFF6FF"/>
+  <text x="386" y="192" font-family="sans-serif" font-size="10" fill="#64748B">LEADS</text>
+  <text x="386" y="213" font-family="sans-serif" font-size="17" font-weight="800" fill="#0A2658">3.2x</text>
+
+  <!-- Bar Chart -->
+  <rect x="128" y="242" width="354" height="134" rx="12" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <rect x="158" y="316" width="28" height="44" rx="5" fill="#93C5FD"/>
+  <rect x="206" y="298" width="28" height="62" rx="5" fill="#60A5FA"/>
+  <rect x="254" y="284" width="28" height="76" rx="5" fill="#3B82F6"/>
+  <rect x="302" y="268" width="28" height="92" rx="5" fill="#2563EB"/>
+  <rect x="350" y="256" width="28" height="104" rx="5" fill="#1D4ED8"/>
+  <rect x="398" y="248" width="28" height="112" rx="5" fill="#0A2658"/>
+
+  <!-- Floating Creative Ad Poster Card -->
+  <rect x="465" y="115" width="245" height="310" rx="18" fill="#FFFFFF" stroke="#DBEAFE" stroke-width="4"/>
+  <rect x="485" y="135" width="205" height="160" rx="12" fill="#1D4ED8"/>
+  <circle cx="587" cy="215" r="44" fill="#FFFFFF" opacity="0.18"/>
+  <polygon points="570,196 612,215 570,234" fill="#FFFFFF"/>
+  <text x="485" y="328" font-family="sans-serif" font-size="16" font-weight="800" fill="#0A2658">Brand Ad Creative</text>
+  <text x="485" y="350" font-family="sans-serif" font-size="12" fill="#64748B">Meta &amp; Google Ad Visuals</text>
+  <rect x="485" y="368" width="120" height="28" rx="14" fill="#0A2658"/>
+  <text x="545" y="386" font-family="sans-serif" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">Sponsored Ad</text>
+</svg>

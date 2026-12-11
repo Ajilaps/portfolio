@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" width="800" height="520">
+  <defs>
+    <linearGradient id="hbBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1E293B"/>
+      <stop offset="50%" stop-color="#334155"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+    <linearGradient id="skyWarm" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#0A2658" stop-opacity="0.9"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="520" fill="url(#hbBg)"/>
+  <rect width="800" height="520" fill="url(#skyWarm)"/>
+
+  <!-- Architectural Modern Home Silhouette -->
+  <rect x="130" y="210" width="320" height="190" rx="4" fill="#F8FAFC"/>
+  <polygon points="105,215 290,110 475,215" fill="#0A2658"/>
+  <rect x="330" y="150" width="260" height="250" rx="4" fill="#E2E8F0"/>
+  <polygon points="310,155 460,85 615,155" fill="#1E40AF"/>
+
+  <!-- Windows & Glass Facade -->
+  <rect x="165" y="245" width="75" height="65" rx="4" fill="#3B82F6" opacity="0.85"/>
+  <rect x="260" y="245" width="60" height="155" rx="4" fill="#0F172A"/>
+  <rect x="365" y="195" width="90" height="80" rx="4" fill="#60A5FA" opacity="0.85"/>
+  <rect x="475" y="195" width="85" height="80" rx="4" fill="#93C5FD" opacity="0.85"/>
+  <rect x="365" y="295" width="195" height="75" rx="4" fill="#1E3A8A" opacity="0.85"/>
+
+  <!-- Ground -->
+  <rect x="70" y="395" width="660" height="18" rx="9" fill="#0A2658"/>
+
+  <!-- Social Campaign Overlay Badge -->
+  <rect x="485" y="65" width="235" height="115" rx="14" fill="#FFFFFF" opacity="0.96"/>
+  <text x="508" y="98" font-family="sans-serif" font-size="11" font-weight="700" fill="#2563EB" letter-spacing="1">BRAND CAMPAIGN</text>
+  <text x="508" y="126" font-family="sans-serif" font-size="20" font-weight="800" fill="#0A2658">Home Builders</text>
+  <text x="508" y="149" font-family="sans-serif" font-size="12" fill="#475569">Lead Generation &amp; Social Reels</text>
+</svg>
