@@ -73,7 +73,12 @@
     </div>
   </div>
 
-  <!-- ==================== STICKY NAVBAR ==================== -->
+  <!-- ==================== TOP SCROLL PROGRESS BAR ==================== -->
+  <div class="scroll-progress-track" aria-hidden="true">
+    <div class="scroll-progress-bar" id="scrollProgressBar"></div>
+  </div>
+
+  <!-- ==================== FLOATING GLASS NAVBAR ==================== -->
   <header class="site-header" id="siteHeader">
     <nav class="navbar container" aria-label="Primary Navigation">
       <a href="#home" class="brand-logo" aria-label="Ajila P.S. Home">
@@ -137,11 +142,6 @@
 
       <div class="container hero-grid">
         <div class="hero-content">
-          <span class="role-badge">
-            <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
-            Digital Marketing Executive • Palakkad, Kerala, India
-          </span>
-
           <h1 class="hero-title">
             Hi, I’m<br />
             <span class="hero-name">Ajila P.S.</span>
@@ -237,6 +237,23 @@
                 alt="Portrait of Ajila P.S., Digital Marketing Executive"
                 class="hero-portrait-img"
               />
+            </div>
+
+            <!-- Floating Glass Metric Chips -->
+            <div class="floating-glass-chip chip-top" aria-hidden="true">
+              <span class="chip-icon"><i class="fa-solid fa-chart-line"></i></span>
+              <div class="chip-copy">
+                <strong>Performance</strong>
+                <span>Meta &amp; Google Ads</span>
+              </div>
+            </div>
+
+            <div class="floating-glass-chip chip-bottom" aria-hidden="true">
+              <span class="chip-icon chip-icon-alt"><i class="fa-solid fa-wand-magic-sparkles"></i></span>
+              <div class="chip-copy">
+                <strong>Growth Stack</strong>
+                <span>SEO • Content • WP</span>
+              </div>
             </div>
           </div>
 
@@ -943,15 +960,6 @@
             >
               <i class="fa-solid fa-envelope" aria-hidden="true"></i>
             </a>
-            <a
-              href="https://nexorascaff.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="social-circle"
-              aria-label="Nexora Scaffolding Website"
-            >
-              <i class="fa-solid fa-globe" aria-hidden="true"></i>
-            </a>
           </div>
         </div>
 
@@ -1082,6 +1090,11 @@
       </div>
     </div>
   </div>
+
+  <!-- ==================== BACK TO TOP GLASS BUTTON ==================== -->
+  <button type="button" class="back-to-top" id="backToTopBtn" aria-label="Back to top">
+    <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
+  </button>
 
   <!-- Custom JavaScript (Relative path for GitHub Pages) -->
   <script src="./js/main.js"></script>

@@ -105,12 +105,14 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  /* ==================== 1. STICKY HEADER & SCROLLSPY ==================== */
+  /* ==================== 1. FLOATING HEADER, SCROLL PROGRESS & SCROLLSPY ==================== */
   const header = document.getElementById("siteHeader");
   const hamburgerBtn = document.getElementById("hamburgerBtn");
   const navLinksList = document.getElementById("navLinks");
   const navLinks = Array.from(document.querySelectorAll(".nav-link"));
   const sections = Array.from(document.querySelectorAll("main section[id]"));
+  const scrollProgressBar = document.getElementById("scrollProgressBar");
+  const backToTopBtn = document.getElementById("backToTopBtn");
 
   const setActiveNav = (sectionId) => {
     navLinks.forEach((link) => {
@@ -121,17 +123,26 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const handleScroll = () => {
     const scrollY = window.scrollY;
-    header.classList.toggle("scrolled", scrollY > 12);
+    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = maxScroll > 0 ? Math.min(Math.max(scrollY / maxScroll, 0), 1) : 0;
+
+    if (scrollProgressBar) {
+      scrollProgressBar.style.transform = `scaleX(${progress})`;
+    }
+    if (backToTopBtn) {
+      backToTopBtn.classList.toggle("visible", scrollY > 420);
+    }
+
+    header.classList.toggle("scrolled", scrollY > 18);
 
     // Highlight Contact when near bottom of the page
-    const atPageBottom =
-      window.innerHeight + scrollY >= document.documentElement.scrollHeight - 40;
+    const atPageBottom = window.innerHeight + scrollY >= document.documentElement.scrollHeight - 40;
     if (atPageBottom && sections.length > 0) {
       setActiveNav(sections[sections.length - 1].id);
       return;
     }
 
-    const offset = header.offsetHeight + 80;
+    const offset = header.offsetHeight + 96;
     let currentId = sections[0]?.id || "home";
 
     for (const section of sections) {
@@ -144,6 +155,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
   window.addEventListener("scroll", handleScroll, { passive: true });
   handleScroll();
+
+  if (backToTopBtn) {
+    backToTopBtn.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: prefersReducedMotion ? "auto" : "smooth" });
+    });
+  }
 
   /* ==================== 2. MOBILE HAMBURGER MENU ==================== */
   const closeMobileMenu = () => {
@@ -359,5 +376,55 @@ document.addEventListener("DOMContentLoaded", () => {
     printCvBtn.addEventListener("click", () => {
       window.print();
     });
+  }
+
+  /* ==================== 7. DESKTOP 3D GLASS TILT & HERO PARALLAX ==================== */
+  const canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  if (canHover && !prefersReducedMotion) {
+    const tiltTargets = Array.from(
+      document.querySelectorAll(
+        ".hero-portrait-frame, .glass-stack-card, .experience-card, .bento-stat-card, .contact-card"
+      )
+    );
+
+    tiltTargets.forEach((card) => {
+      card.classList.add("tilt-ready");
+
+      card.addEventListener("mousemove", (event) => {
+        const rect = card.getBoundingClientRect();
+        const x = (event.clientX - rect.left) / rect.width - 0.5;
+        const y = (event.clientY - rect.top) / rect.height - 0.5;
+        const rotateX = (-y * 5).toFixed(2);
+        const rotateY = (x * 5).toFixed(2);
+        card.style.transform = `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px)`;
+      });
+
+      card.addEventListener("mouseleave", () => {
+        card.style.transform = "";
+      });
+    });
+
+    const heroSection = document.getElementById("home");
+    const heroChips = Array.from(document.querySelectorAll(".floating-glass-chip"));
+    if (heroSection && heroChips.length > 0) {
+      heroSection.addEventListener("mousemove", (event) => {
+        const rect = heroSection.getBoundingClientRect();
+        const nx = (event.clientX - rect.left) / rect.width - 0.5;
+        const ny = (event.clientY - rect.top) / rect.height - 0.5;
+
+        heroChips.forEach((chip, idx) => {
+          const depth = idx === 0 ? 14 : -12;
+          chip.style.marginLeft = `${(nx * depth).toFixed(1)}px`;
+          chip.style.marginTop = `${(ny * depth).toFixed(1)}px`;
+        });
+      });
+
+      heroSection.addEventListener("mouseleave", () => {
+        heroChips.forEach((chip) => {
+          chip.style.marginLeft = "";
+          chip.style.marginTop = "";
+        });
+      });
+    }
   }
 });
