@@ -6,20 +6,19 @@
 document.addEventListener("DOMContentLoaded", () => {
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* ==================== 0. DIGITAL MARKETING TOOL PRELOADER ==================== */
+  /* ==================== 0. EDITORIAL GROWTH CURTAIN PRELOADER ==================== */
   const pageLoader = document.getElementById("pageLoader");
-  const loaderStatusText = document.getElementById("loaderStatusText");
   const loaderProgressBar = document.getElementById("loaderProgressBar");
 
-  const statusMessages = [
-    "Launching Digital Campaigns...",
-    "Optimizing Meta & Google Ads...",
-    "Analyzing SEO & GA4 Growth...",
-    "Ready to Grow Your Brand!"
-  ];
-
   let loaderFinished = false;
-  let progressInterval = null;
+  let rafId = null;
+
+  const setLoaderProgress = (pct) => {
+    const clamped = Math.max(0, Math.min(100, pct));
+    if (loaderProgressBar) {
+      loaderProgressBar.style.transform = `scaleX(${clamped / 100})`;
+    }
+  };
 
   const animateHeroCounters = () => {
     const statNumbers = Array.from(document.querySelectorAll(".stat-number"));
@@ -49,47 +48,46 @@ document.addEventListener("DOMContentLoaded", () => {
   const finishLoading = () => {
     if (loaderFinished) return;
     loaderFinished = true;
-    if (progressInterval) clearInterval(progressInterval);
+    if (rafId) cancelAnimationFrame(rafId);
 
-    if (loaderProgressBar) loaderProgressBar.style.width = "100%";
-    if (loaderStatusText) loaderStatusText.textContent = statusMessages[statusMessages.length - 1];
-
-    document.body.classList.remove("is-loading");
-    document.body.classList.add("loaded");
+    setLoaderProgress(100);
 
     if (pageLoader) {
-      pageLoader.classList.add("fade-out");
       setTimeout(() => {
-        pageLoader.style.display = "none";
-      }, 600);
-    }
+        pageLoader.classList.add("fade-out");
+        document.body.classList.remove("is-loading");
+        document.body.classList.add("loaded");
+        animateHeroCounters();
 
-    animateHeroCounters();
+        setTimeout(() => {
+          pageLoader.style.display = "none";
+        }, 820);
+      }, 150);
+    } else {
+      document.body.classList.remove("is-loading");
+      document.body.classList.add("loaded");
+      animateHeroCounters();
+    }
   };
 
   if (prefersReducedMotion) {
     finishLoading();
   } else {
-    let progress = 12;
-    let msgIndex = 0;
+    const minDuration = 1350;
+    const start = performance.now();
 
-    if (loaderProgressBar) loaderProgressBar.style.width = `${progress}%`;
-
-    progressInterval = setInterval(() => {
-      progress = Math.min(progress + 18, 92);
-      if (loaderProgressBar) loaderProgressBar.style.width = `${progress}%`;
-
-      const nextIndex = Math.min(
-        Math.floor((progress / 100) * (statusMessages.length - 1)),
-        statusMessages.length - 2
-      );
-      if (nextIndex !== msgIndex && loaderStatusText) {
-        msgIndex = nextIndex;
-        loaderStatusText.textContent = statusMessages[msgIndex];
+    const tick = (now) => {
+      if (loaderFinished) return;
+      const elapsed = now - start;
+      const progress = Math.min((elapsed / minDuration) * 95, 95);
+      setLoaderProgress(progress);
+      if (elapsed < minDuration) {
+        rafId = requestAnimationFrame(tick);
       }
-    }, 240);
+    };
+    rafId = requestAnimationFrame(tick);
 
-    const minDisplayDelay = new Promise((resolve) => setTimeout(resolve, 1150));
+    const minDisplayDelay = new Promise((resolve) => setTimeout(resolve, minDuration));
     const windowLoaded = new Promise((resolve) => {
       if (document.readyState === "complete") {
         resolve();
@@ -98,8 +96,8 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
 
-    // Guarantee preloader never stalls longer than 2.4s even on slow CDNs
-    const maxWaitFallback = setTimeout(finishLoading, 2400);
+    // Guarantee preloader never stalls longer than 2.5s even on slow CDNs
+    const maxWaitFallback = setTimeout(finishLoading, 2500);
 
     Promise.all([minDisplayDelay, windowLoaded]).then(() => {
       clearTimeout(maxWaitFallback);
@@ -187,9 +185,9 @@ document.addEventListener("DOMContentLoaded", () => {
   /* ==================== 3. SCROLL-TRIGGERED REVEAL ANIMATIONS ==================== */
   const setupScrollReveals = () => {
     const singleTargets = [
-      ".about-content",
-      ".about-visual",
-      ".about-highlights",
+      ".about-header",
+      ".about-profile-tile",
+      ".about-story-card",
       ".services-header",
       ".projects-header",
       ".filter-bar",
@@ -199,9 +197,9 @@ document.addEventListener("DOMContentLoaded", () => {
     ];
 
     const staggeredGroups = [
+      ".about-bento-stats .bento-stat-card",
       ".services-grid .service-card",
-      ".projects-grid .project-card",
-      ".about-highlights .highlight-item"
+      ".projects-grid .project-card"
     ];
 
     const revealElements = [];

@@ -29,45 +29,46 @@
   <link rel="stylesheet" href="./css/style.css" />
 </head>
 <body class="is-loading">
-  <!-- ==================== DIGITAL MARKETING TOOL PRELOADER ==================== -->
+  <!-- ==================== EDITORIAL GROWTH CURTAIN PRELOADER ==================== -->
   <div class="page-loader" id="pageLoader" role="status" aria-live="polite" aria-label="Loading Ajila P.S. Portfolio">
-    <div class="loader-stage">
-      <div class="loader-orbit-ring" aria-hidden="true">
-        <span class="loader-tool-node tool-node-1" title="Social Media &amp; Campaigns">
-          <i class="fa-solid fa-bullhorn"></i>
-        </span>
-        <span class="loader-tool-node tool-node-2" title="Meta Ads">
-          <i class="fa-brands fa-meta"></i>
-        </span>
-        <span class="loader-tool-node tool-node-3" title="Google Ads">
-          <i class="fa-brands fa-google"></i>
-        </span>
-        <span class="loader-tool-node tool-node-4" title="GA4 &amp; Analytics">
-          <i class="fa-solid fa-chart-line"></i>
-        </span>
-        <span class="loader-tool-node tool-node-5" title="SEO &amp; Search">
-          <i class="fa-solid fa-magnifying-glass"></i>
-        </span>
-        <span class="loader-tool-node tool-node-6" title="WordPress &amp; Creative">
-          <i class="fa-brands fa-wordpress"></i>
-        </span>
+    <div class="loader-ambient" aria-hidden="true"></div>
+
+    <div class="loader-center">
+      <!-- Rising Growth Sparkline SVG -->
+      <svg class="loader-growth-svg" viewBox="0 0 180 54" fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="growthLineGrad" x1="0" y1="48" x2="170" y2="8" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#60A5FA" stop-opacity="0.35" />
+            <stop offset="60%" stop-color="#93C5FD" />
+            <stop offset="100%" stop-color="#FFFFFF" />
+          </linearGradient>
+        </defs>
+        <path
+          class="loader-growth-path"
+          d="M8 46C34 44 46 30 70 32C94 34 106 16 130 18C148 19 160 10 172 6"
+          stroke="url(#growthLineGrad)"
+          stroke-width="3"
+          stroke-linecap="round"
+        />
+        <circle class="loader-growth-dot" cx="172" cy="6" r="4.5" fill="#FFFFFF" />
+      </svg>
+
+      <div class="loader-name-mask">
+        <span class="loader-name">Ajila P.S.</span>
       </div>
 
-      <div class="loader-core">
-        <div class="loader-bars" aria-hidden="true">
-          <span></span>
-          <span></span>
-          <span></span>
-          <span></span>
+      <div class="loader-ticker" aria-hidden="true">
+        <div class="loader-ticker-track">
+          <span>Social Media Marketing</span>
+          <span>Meta &amp; Google Ads</span>
+          <span>SEO &amp; Web Growth</span>
+          <span>Creative Strategy</span>
+          <span>Social Media Marketing</span>
         </div>
-        <span class="loader-logo-text">Ajila P.S.</span>
       </div>
-    </div>
 
-    <div class="loader-meta">
-      <p class="loader-status-text" id="loaderStatusText">Launching Digital Campaigns...</p>
-      <div class="loader-progress-track" aria-hidden="true">
-        <div class="loader-progress-bar" id="loaderProgressBar"></div>
+      <div class="loader-hairline" aria-hidden="true">
+        <div class="loader-hairline-fill" id="loaderProgressBar"></div>
       </div>
     </div>
   </div>
@@ -248,87 +249,100 @@
       </div>
     </section>
 
-    <!-- ==================== 2. ABOUT SECTION ==================== -->
+    <!-- ==================== 2. ABOUT SECTION (BENTO GLASS) ==================== -->
     <section class="about-section section-padding" id="about">
+      <div class="about-bg-shapes" aria-hidden="true">
+        <span class="blob about-blob-1"></span>
+        <span class="blob about-blob-2"></span>
+      </div>
+
       <div class="container">
-        <div class="about-grid">
-          <div class="about-content">
-            <div class="section-eyebrow">
-              <span class="eyebrow-line" aria-hidden="true"></span>
-              <span>About Me</span>
-            </div>
-
-            <h2 class="section-title">
-              Passionate About<br />
-              Digital Growth
-            </h2>
-
-            <p class="about-text">
-              I’m a creative and results-driven Digital Marketing Executive with hands-on
-              experience in social media marketing, paid advertising, content creation,
-              SEO, and WordPress website management.
-            </p>
-            <p class="about-text">
-              I enjoy exploring new digital trends, developing creative marketing strategies,
-              and transforming business goals into effective online campaigns.
-            </p>
-            <p class="about-text">
-              My focus is on combining creativity, strategy, and technology to deliver
-              meaningful digital experiences.
-            </p>
-
-            <div class="about-cta">
-              <a href="#services" class="btn btn-primary">
-                Know More About Me <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-              </a>
-            </div>
+        <div class="about-header">
+          <div class="section-eyebrow">
+            <span class="eyebrow-line" aria-hidden="true"></span>
+            <span>About Me</span>
           </div>
-
-          <div class="about-visual">
-            <div class="about-blob-1" aria-hidden="true"></div>
-            <div class="about-blob-2" aria-hidden="true"></div>
-
-            <svg class="accent-sparks about-sparks" viewBox="0 0 60 60" fill="none" aria-hidden="true">
-              <path d="M12 20L32 28" stroke="#0A2658" stroke-width="3" stroke-linecap="round" />
-              <path d="M16 34L32 34" stroke="#1D4ED8" stroke-width="3" stroke-linecap="round" />
-              <path d="M22 47L35 39" stroke="#0A2658" stroke-width="3" stroke-linecap="round" />
-            </svg>
-
-            <div class="about-photo-card">
-              <img
-                src="./assets/portrait.jpg"
-                alt="Ajila P.S. smiling in studio portrait"
-                class="about-portrait-img"
-                loading="lazy"
-              />
-            </div>
-          </div>
+          <h2 class="section-title">Passionate About Digital Growth</h2>
         </div>
 
-        <!-- Full-Width 3-Column Highlight Bar -->
-        <div class="about-highlights" role="list" aria-label="Credentials and Experience">
-          <div class="highlight-item" role="listitem">
-            <div class="highlight-icon" aria-hidden="true">
-              <i class="fa-solid fa-graduation-cap"></i>
+        <div class="about-bento">
+          <!-- Left Profile Bento Tile -->
+          <div class="about-profile-tile">
+            <img
+              src="./assets/portrait.jpg"
+              alt="Ajila P.S., Digital Marketing Executive"
+              class="about-portrait-img"
+              loading="lazy"
+            />
+            <span class="about-status-pill">
+              <span class="status-dot" aria-hidden="true"></span>
+              Open to Opportunities
+            </span>
+            <div class="about-profile-glass">
+              <h3>Ajila P.S.</h3>
+              <p>
+                <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+                Digital Marketing Executive • Kerala, India
+              </p>
             </div>
-            <h3>Education</h3>
-            <p>BBA – Finance<br />University of Calicut</p>
           </div>
 
-          <div class="highlight-item" role="listitem">
-            <div class="highlight-icon" aria-hidden="true">
-              <i class="fa-solid fa-briefcase"></i>
-            </div>
-            <h3>Experience</h3>
-            <p>2+ Years<br />in Digital Marketing</p>
-          </div>
+          <!-- Right Story & Credentials Column -->
+          <div class="about-bento-right">
+            <div class="about-story-card">
+              <p class="about-lead">
+                I’m a creative and results-driven Digital Marketing Executive with hands-on
+                experience in social media marketing, paid advertising, content creation,
+                SEO, and WordPress website management.
+              </p>
+              <p class="about-text">
+                I enjoy exploring new digital trends, developing creative marketing strategies,
+                and transforming business goals into effective online campaigns.
+              </p>
+              <p class="about-text">
+                My focus is on combining creativity, strategy, and technology to deliver
+                meaningful digital experiences.
+              </p>
 
-          <div class="highlight-item" role="listitem">
-            <div class="highlight-icon" aria-hidden="true">
-              <i class="fa-solid fa-award"></i>
+              <div class="about-focus-tags" aria-label="Core Focus Areas">
+                <span><i class="fa-solid fa-share-nodes" aria-hidden="true"></i> Social Media</span>
+                <span><i class="fa-solid fa-bullseye" aria-hidden="true"></i> Paid Ads</span>
+                <span><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i> AI &amp; Content</span>
+                <span><i class="fa-brands fa-wordpress" aria-hidden="true"></i> WordPress &amp; SEO</span>
+              </div>
+
+              <div class="about-cta">
+                <a href="#services" class="btn btn-primary">
+                  Explore My Services <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                </a>
+              </div>
             </div>
-            <h3>Certifications</h3>
-            <p>Google, HubSpot<br />&amp; More</p>
+
+            <div class="about-bento-stats" role="list" aria-label="Credentials and Experience">
+              <article class="bento-stat-card" role="listitem">
+                <div class="bento-stat-icon" aria-hidden="true">
+                  <i class="fa-solid fa-graduation-cap"></i>
+                </div>
+                <h3>Education</h3>
+                <p>BBA – Finance<br />University of Calicut</p>
+              </article>
+
+              <article class="bento-stat-card" role="listitem">
+                <div class="bento-stat-icon" aria-hidden="true">
+                  <i class="fa-solid fa-briefcase"></i>
+                </div>
+                <h3>Experience</h3>
+                <p>2+ Years<br />in Digital Marketing</p>
+              </article>
+
+              <article class="bento-stat-card" role="listitem">
+                <div class="bento-stat-icon" aria-hidden="true">
+                  <i class="fa-solid fa-award"></i>
+                </div>
+                <h3>Certifications</h3>
+                <p>Google, HubSpot<br />&amp; More</p>
+              </article>
+            </div>
           </div>
         </div>
       </div>
