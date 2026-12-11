@@ -179,6 +179,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (event.key === "Escape") {
       closeMobileMenu();
       closeModal();
+      closeCvModal();
     }
   });
 
@@ -189,16 +190,20 @@ document.addEventListener("DOMContentLoaded", () => {
       ".about-profile-tile",
       ".about-story-card",
       ".services-header",
+      ".skills-subheader",
+      ".experience-header",
       ".projects-header",
       ".filter-bar",
-      ".projects-closing-note",
+      ".services-delivered-glass",
       ".contact-info",
       ".contact-card-wrapper"
     ];
 
     const staggeredGroups = [
       ".about-bento-stats .bento-stat-card",
-      ".services-grid .service-card",
+      ".tools-grid .glass-stack-card",
+      ".skills-grid .skill-card",
+      ".experience-timeline .experience-card",
       ".projects-grid .project-card"
     ];
 
@@ -288,23 +293,15 @@ document.addEventListener("DOMContentLoaded", () => {
   const modalCategory = document.getElementById("modalCategory");
   const modalTitle = document.getElementById("modalTitle");
   const modalDescription = document.getElementById("modalDescription");
-  const modalLiveLink = document.getElementById("modalLiveLink");
   const modalContactBtn = document.getElementById("modalContactBtn");
 
   const openModal = (card) => {
-    const { title, category, description, url, image } = card.dataset;
+    const { title, category, description, image } = card.dataset;
     modalTitle.textContent = title || "";
     modalCategory.textContent = category || "";
     modalDescription.textContent = description || "";
     modalImage.src = image || "";
     modalImage.alt = title ? `${title} preview` : "Project preview";
-
-    if (url) {
-      modalLiveLink.href = url;
-      modalLiveLink.style.display = "inline-flex";
-    } else {
-      modalLiveLink.style.display = "none";
-    }
 
     projectModal.classList.add("open");
     projectModal.setAttribute("aria-hidden", "false");
@@ -332,4 +329,35 @@ document.addEventListener("DOMContentLoaded", () => {
   modalBackdrop.addEventListener("click", closeModal);
   modalClose.addEventListener("click", closeModal);
   modalContactBtn.addEventListener("click", closeModal);
+
+  /* ==================== 6. CV / RESUME MODAL ==================== */
+  const openCvBtn = document.getElementById("openCvBtn");
+  const cvModal = document.getElementById("cvModal");
+  const cvBackdrop = document.getElementById("cvBackdrop");
+  const cvClose = document.getElementById("cvClose");
+  const printCvBtn = document.getElementById("printCvBtn");
+
+  const openCvModal = () => {
+    if (!cvModal) return;
+    cvModal.classList.add("open");
+    cvModal.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+    if (cvClose) cvClose.focus();
+  };
+
+  function closeCvModal() {
+    if (!cvModal || !cvModal.classList.contains("open")) return;
+    cvModal.classList.remove("open");
+    cvModal.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+  }
+
+  if (openCvBtn) openCvBtn.addEventListener("click", openCvModal);
+  if (cvBackdrop) cvBackdrop.addEventListener("click", closeCvModal);
+  if (cvClose) cvClose.addEventListener("click", closeCvModal);
+  if (printCvBtn) {
+    printCvBtn.addEventListener("click", () => {
+      window.print();
+    });
+  }
 });
