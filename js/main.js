@@ -383,7 +383,7 @@ document.addEventListener("DOMContentLoaded", () => {
   if (canHover && !prefersReducedMotion) {
     const tiltTargets = Array.from(
       document.querySelectorAll(
-        ".hero-portrait-frame, .glass-stack-card, .experience-card, .bento-stat-card, .contact-card"
+        ".glass-stack-card, .experience-card, .bento-stat-card, .contact-card"
       )
     );
 
